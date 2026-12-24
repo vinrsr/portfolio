@@ -179,22 +179,11 @@
   }
 }
 
-@media (max-width: 760px) {
+/* On smaller screens the chalk would lie on top of the text. */
+@media not all and (min-width: 1180px) {
+  .cover,
   .tray {
-    right: calc(16px + env(safe-area-inset-right));
-    bottom: calc(14px + env(safe-area-inset-bottom));
-  }
-}
-
-/* The smallest phones */
-@media (max-width: 359px) {
-  .tray[data-open] {
-    gap: 0;
-    padding-inline: 8px 6px;
-  }
-
-  .tray[data-open] svg {
-    width: 56px;
+    display: none;
   }
 }
 
