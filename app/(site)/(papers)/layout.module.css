@@ -1,0 +1,37 @@
+.main {
+  position: relative;
+  max-width: 1080px;
+  margin: 46px auto 24px;
+}
+
+@media (min-width: 900px) {
+  .main {
+    margin-top: 84px;
+  }
+}
+
+/* The papers slide into place when a page opens. */
+.main section {
+  animation: settle 0.6s var(--ease) backwards;
+}
+
+.main section + section {
+  animation-delay: 0.1s;
+}
+
+@keyframes settle {
+  from {
+    translate: 0 44px;
+    opacity: 0;
+  }
+}
+
+/* A bit narrower than the home page, so the lines are easy to read. */
+@media (min-width: 1180px) {
+  .main {
+    max-width: 1140px;
+    margin-top: calc(60px / var(--page));
+    margin-bottom: 72px;
+    zoom: var(--page);
+  }
+}

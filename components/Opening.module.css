@@ -1,0 +1,38 @@
+.line {
+  position: absolute;
+  left: 4%;
+  top: calc(100% + 5px);
+  width: 92%;
+  height: 15px;
+  overflow: visible;
+  pointer-events: none;
+  animation: draw 0.5s ease-out backwards;
+}
+
+.opening {
+  /* The short wait keeps it from flashing when a page opens right away. */
+  animation: redraw 1.1s 0.1s ease-in-out infinite backwards;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+  to {
+    clip-path: inset(-6px 0 -6px 0);
+  }
+}
+
+/* Drawn from left to right, then wiped out in the same direction. */
+@keyframes redraw {
+  from {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+  50%,
+  60% {
+    clip-path: inset(-6px 0 -6px 0);
+  }
+  to {
+    clip-path: inset(-6px 0 -6px 100%);
+  }
+}

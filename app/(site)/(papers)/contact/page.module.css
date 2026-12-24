@@ -1,0 +1,110 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+/* ---- On the sticky note ---- */
+
+.title {
+  margin-bottom: 2px;
+}
+
+.openTo {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.title p {
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.way {
+  padding: 12px 0;
+  border-top: 1.6px solid rgb(27 35 51 / 0.28);
+}
+
+.way span {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.way a {
+  font-size: clamp(18px, 5vw, 26px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.location {
+  padding-top: 14px;
+  border-top: 1.6px solid rgb(27 35 51 / 0.28);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+/* ---- The resume ---- */
+
+.resume {
+  --pin-x: 57%;
+  --pin-y: 17px;
+
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 42px 34px 34px;
+  color: var(--ink);
+  /* It hangs, drops in and swings like the resume on the home page. */
+  transform: rotate(var(--tilt, -0.72deg));
+  transform-origin: var(--pin-x) var(--pin-y);
+  animation: pin 0.75s 0.2s var(--spring) backwards;
+}
+
+@keyframes pin {
+  from {
+    translate: 0 -46px;
+    rotate: 5deg;
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+/* The padding makes it easier to tap. */
+.download {
+  display: block;
+  width: fit-content;
+  margin: 2px 0 -6px;
+  padding: 6px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .title > svg {
+    width: 70px;
+    height: 70px;
+  }
+
+  .resume {
+    --tilt: 0deg;
+  }
+}

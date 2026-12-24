@@ -1,0 +1,34 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--blue);
+  list-style: none;
+  cursor: pointer;
+}
+
+.toggle svg {
+  flex: none;
+  transition: transform 0.4s var(--spring);
+}
+
+.close,
+details[open] > .toggle .open {
+  display: none;
+}
+
+details[open] > .toggle .close {
+  display: inline;
+}
+
+details[open] > .toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details:not([open]) > .toggle:hover svg {
+    transform: translateY(3px);
+  }
+}

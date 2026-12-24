@@ -1,0 +1,21 @@
+.points li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 19px;
+  line-height: 32px;
+  color: var(--ink-body);
+}
+
+.dash {
+  position: absolute;
+  left: 2px;
+  top: 16px;
+  width: 13px;
+  height: 2.6px;
+  border-radius: 2px;
+  background: var(--dash, var(--blue));
+}
+
+.bold {
+  color: var(--ink);
+}

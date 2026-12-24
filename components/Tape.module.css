@@ -1,0 +1,63 @@
+/* Paper tape. The shadow is on the outside: the zigzag ends cut off everything inside, and only the inside is tilted, so every shadow falls the same way. */
+.tape {
+  position: absolute;
+  top: -20px;
+  z-index: 3;
+  width: calc(clamp(84px, 16%, 176px) * var(--long));
+  height: 38px;
+  translate: -50% 0;
+  filter: var(--flat-shadow);
+}
+
+/* Thin paper: the edge and the lines of the paper below shine through. The ends look denser, like where a roll was cut. */
+.tape span {
+  position: relative;
+  display: block;
+  height: 100%;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.45) 1px, transparent 1px calc(100% - 1px), rgb(120 96 44 / 0.3) 0),
+    linear-gradient(90deg, rgb(240 212 150 / 0.6), rgb(240 212 150 / 0) 9px calc(100% - 9px), rgb(240 212 150 / 0.6)),
+    var(--tape);
+  clip-path: polygon(calc(100% - 2.6px) 0%, calc(100% - 0.2px) 8.3%, calc(100% - 2.9px) 16.7%, calc(100% - 0px) 25%, calc(100% - 2.5px) 33.3%, calc(100% - 0.3px) 41.7%, calc(100% - 3px) 50%, calc(100% - 0.1px) 58.3%, calc(100% - 2.7px) 66.7%, calc(100% - 0px) 75%, calc(100% - 2.8px) 83.3%, calc(100% - 0.2px) 91.7%, calc(100% - 2.6px) 100%, 0.4px 100%, 2.8px 91.7%, 0.2px 83.3%, 3px 75%, 0.3px 66.7%, 2.9px 58.3%, 0px 50%, 2.7px 41.7%, 0.5px 33.3%, 3px 25%, 0.1px 16.7%, 2.8px 8.3%, 0.4px 0%);
+}
+
+.tape span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--crinkle);
+  mix-blend-mode: hard-light;
+  opacity: 0.16;
+}
+
+/* Across a corner or upright: a bit lower, so it holds the paper and stays clear of what is above. */
+.steep {
+  margin-block: 20px;
+}
+
+.bottom {
+  top: auto;
+  bottom: -20px;
+}
+
+@media (max-width: 760px) {
+  .tape {
+    top: -16px;
+    height: 30px;
+  }
+
+  .steep {
+    margin-block: 8px;
+  }
+
+  .bottom {
+    top: auto;
+    bottom: -16px;
+  }
+}
+
+.tape.small {
+  top: -19px;
+  width: 62px;
+  height: 24px;
+}

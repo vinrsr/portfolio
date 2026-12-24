@@ -1,0 +1,64 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  filter: var(--paper-shadow);
+}
+
+.below {
+  inset: 3px 2px -2px 1px;
+}
+
+.paper,
+.pattern {
+  position: absolute;
+  inset: 0;
+}
+
+.pattern {
+  display: block;
+}
+
+.white {
+  background: var(--white-paper);
+}
+
+.whiteBelow {
+  background: #d5dbe3;
+}
+
+.cream {
+  background: var(--cream-paper);
+}
+
+.creamBelow {
+  background: #e6d5a8;
+}
+
+.blueprint {
+  background: var(--blue);
+}
+
+.blueprintBelow {
+  background: #174a88;
+}
+
+.brown {
+  background: var(--brown-paper);
+}
+
+/* These shifts put the words on the lines. */
+.listLines {
+  transform: translateY(-10px);
+}
+
+@media (max-width: 760px) {
+  .below,
+  .margin {
+    display: none;
+  }
+
+  .pageLines {
+    transform: translateY(-8px);
+  }
+}

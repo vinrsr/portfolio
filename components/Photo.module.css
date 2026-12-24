@@ -1,0 +1,103 @@
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.open:focus-visible,
+.words:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.words {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.popup {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(14 19 28 / 0.86);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+}
+
+.popup[open] {
+  display: grid;
+  place-items: center;
+}
+
+.popup::backdrop {
+  background: none;
+}
+
+/* As big as fits, with room for the close button above it. */
+.big {
+  position: relative;
+  width: min(94vw, 1400px, (100dvh - 116px) * var(--ratio));
+  box-shadow: 12px 18px 50px rgb(0 0 0 / 0.55);
+}
+
+.big img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chalk);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--gold);
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popup {
+    animation: fade 0.2s ease;
+  }
+
+  .big {
+    animation: rise 0.35s var(--ease);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 18px;
+  }
+}

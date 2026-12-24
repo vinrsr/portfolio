@@ -1,0 +1,195 @@
+.skills,
+.how,
+.tools {
+  position: relative;
+  z-index: 0;
+}
+
+/* ---- Six skills: ruled paper, so a line height of 32px ---- */
+
+.skills {
+  padding: 54px 56px 26px 34px;
+}
+
+.title {
+  height: 128px;
+}
+
+.title > div {
+  padding-left: 62px;
+}
+
+.skills li {
+  display: flex;
+  padding-bottom: 32px;
+}
+
+.number {
+  flex: 0 0 62px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--blue);
+}
+
+.skills h2 {
+  font-size: 25px;
+  line-height: 32px;
+}
+
+.skills li p {
+  font-size: 19.5px;
+  line-height: 32px;
+  color: var(--ink-body);
+}
+
+/* ---- How I work with AI ---- */
+
+.how {
+  margin-top: 60px;
+  padding: 44px 50px 38px;
+}
+
+.how ol {
+  display: grid;
+  /* The first step has the most to explain. */
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 0 46px;
+  margin-top: 20px;
+}
+
+.how li {
+  position: relative;
+}
+
+.arrow {
+  position: absolute;
+  left: -40px;
+  top: 6px;
+}
+
+.how h3 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.how h3 span {
+  color: var(--blue);
+}
+
+.how li p {
+  margin-top: 2px;
+  font-size: 18.5px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+/* ---- The tools I use ---- */
+
+.tools {
+  margin-top: 60px;
+  padding: 46px 56px 40px;
+  color: var(--chalk);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  margin-top: 18px;
+}
+
+.groups > div {
+  padding: 13px 0 11px;
+  border-top: 1.5px solid rgb(255 255 255 / 0.42);
+}
+
+.groups h3 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+.groups p {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--chalk-body);
+}
+
+@media (min-width: 761px) {
+  .skills {
+    transform: rotate(-0.38deg);
+  }
+
+  .how,
+  .tools {
+    margin-left: 38px;
+    margin-right: -6px;
+  }
+
+  .tools {
+    transform: rotate(0.55deg);
+  }
+}
+
+@media (min-width: 901px) {
+  .how {
+    transform: rotate(-0.4deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .how {
+    padding: 40px 20px 28px;
+  }
+
+  .how ol {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .skills {
+    padding: 46px 18px 20px 16px;
+  }
+
+  .title > div {
+    padding-left: 0;
+  }
+
+  .number {
+    flex-basis: 36px;
+  }
+
+  .tools {
+    padding: 40px 22px 28px;
+  }
+
+  .groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1180px) {
+  .skills ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+
+  .how ol {
+    column-gap: 60px;
+  }
+
+  .arrow {
+    left: -46px;
+  }
+
+  .groups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

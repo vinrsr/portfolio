@@ -1,0 +1,233 @@
+:root {
+  /* Board */
+  --board: #25303f;
+  --frame: #b98a52 #a27642 #855e32 #ac7f49;
+
+  /* Text on paper */
+  --ink: #1b2333;
+  --ink-body: #2f394b;
+  --ink-quiet: #4e5869;
+
+  /* Text on the board and on blueprints */
+  --chalk: #ffffff;
+  --chalk-body: #e3ebf5;
+  --chalk-quiet: #d5deea;
+
+  --blue: #1f5fa8;
+  --blue-dark: #1f4b8e;
+  --gold: #f7c552;
+
+  /* Papers */
+  --white-paper: #fefdfa;
+  --cream-paper: #f9f0d6;
+  --brown-paper: #e4d3af;
+  --tape: rgb(251 229 180 / 0.85);
+
+  /* One light for the whole site, from the top left like on the pins, so every shadow falls to the bottom right.
+     Paper hangs a bit off the board. Flat things (tape, the logos) are stuck on. "Box" is the same shadow for box-shadow. */
+  --paper-shadow: drop-shadow(1px 1px 1px rgb(6 10 18 / 0.45)) drop-shadow(7px 10px 12px rgb(6 10 18 / 0.42));
+  --paper-shadow-box: 1px 1px 2px rgb(6 10 18 / 0.45), 7px 10px 24px rgb(6 10 18 / 0.42);
+  --flat-shadow: drop-shadow(1px 1px 1px rgb(6 10 18 / 0.28)) drop-shadow(2px 3px 3px rgb(6 10 18 / 0.22));
+  /* Lightly crinkled paper, in the same light. Middle gray is flat: lay it on top with `mix-blend-mode: hard-light`. */
+  --crinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.013' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='9' diffuseConstant='.58' lighting-color='white'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='300' filter='url(%23c)'/%3E%3C/svg%3E");
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Goes a little too far, then comes back. */
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  --font-hand: var(--font-kalam), cursive;
+  --font-logo: var(--font-unbounded), sans-serif;
+}
+
+/* --z: how much the 1360px wide board is scaled, so the home page fits on one screen. Never above 1, so text keeps a normal size.
+   --page: the extra scale of the detail papers, so their text is about 17px. */
+@media (min-width: 1180px) {
+  :root {
+    --z: 0.82;
+    --page: min(1, 0.9 / var(--z));
+  }
+}
+
+@media (min-width: 1270px) {
+  :root {
+    --z: 0.89;
+  }
+}
+
+@media (min-width: 1350px) {
+  :root {
+    --z: 0.95;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --z: 1;
+  }
+}
+
+@media (min-width: 1270px) and (max-height: 899px) {
+  :root {
+    --z: 0.86;
+  }
+}
+
+@media (min-width: 1180px) and (max-height: 780px) {
+  :root {
+    --z: 0.8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  interpolate-size: allow-keywords;
+  background: var(--board);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Blue shows on paper. Dark surfaces switch it to gold with --focus. */
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus, var(--blue-dark));
+  outline-offset: 3px;
+}
+
+/*
+ * The line under the words of a link is a pen stroke, written from left to right on hover. A touch screen always
+ * shows it. There are three strokes, so links next to each other look different.
+ */
+.link {
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C30 3.4 62 3 98 3.6S165 4.2 199 2.2C168 5.6 135 5.8 99 5.7S32 5.6 2 6.9Z'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.link:nth-child(even) {
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 3.4C28 4.6 60 4.6 96 3.8S160 2.4 198 3.8C162 4.6 132 5.2 97 6.2S30 6.4 1 4.8Z'/%3E%3C/svg%3E");
+}
+
+:is(a, summary) > .link {
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6C40 2.6 84 2.4 120 3.3C150 4 176 3.6 199 1.6C178 6 150 6.4 118 5.7C84 4.9 40 5 2 6.4Z'/%3E%3C/svg%3E");
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: -5px;
+  height: 8px;
+  background: currentColor;
+  mask: var(--stroke) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  /* When the mouse leaves, the line fades. Only then it's ready to be written again. */
+  .link::after {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition:
+      opacity 0.22s ease,
+      clip-path 0s 0.22s;
+  }
+
+  /* A hand doesn't move evenly: a quick start, slower halfway, and a flick at the end. */
+  .link:is(:hover, :focus-visible)::after,
+  :is(a, summary):is(:hover, :focus-visible) > .link::after {
+    opacity: 1;
+    clip-path: inset(0);
+    transition:
+      opacity 0.08s ease,
+      clip-path 0.4s linear(0, 0.05 6%, 0.21 17%, 0.4 30%, 0.52 41%, 0.6 51%, 0.72 63%, 0.88 77%, 0.97 90%, 1);
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes reveal {
+  from {
+    translate: 0 34px;
+    opacity: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Browsers without scroll animations simply show everything. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal var(--ease) backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+  }
+
+  /* Stories and long lists open and close smoothly. */
+  details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 0.5s var(--ease),
+      opacity 0.35s ease,
+      content-visibility 0.5s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* No movement at all. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scale: none !important;
+  }
+}
