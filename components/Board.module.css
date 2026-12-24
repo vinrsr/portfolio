@@ -1,0 +1,20 @@
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(900px, 100vh);
+  border: 14px solid;
+  border-color: var(--frame);
+  box-shadow:
+    inset 3px 4px 9px rgb(27 35 51 / 0.34),
+    inset 0 0 0 1px rgb(27 35 51 / 0.18);
+  background-color: var(--board);
+  overflow-x: clip;
+}
+
+.fibre {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,7 @@
+.pin {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  z-index: 3;
+  margin: -16px 0 0 -17px;
+}

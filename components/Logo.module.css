@@ -1,0 +1,64 @@
+.box {
+  position: relative;
+  width: 184px;
+  height: 118px;
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 184px;
+  height: 68px;
+  color: var(--ink);
+  cursor: grab;
+  user-select: none;
+  /* A finger can pull it too, so the page doesn't scroll from here. */
+  touch-action: none;
+  transform: rotate(-1.4deg);
+  /* The hole in the sign. */
+  transform-origin: 94px 13px;
+}
+
+.card[data-held] {
+  cursor: grabbing;
+}
+
+.paper {
+  display: block;
+  overflow: visible;
+  filter: var(--paper-shadow);
+}
+
+.name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 31px;
+  font: 800 23px/1 var(--font-logo);
+  text-align: center;
+}
+
+.dot {
+  color: var(--blue-dark);
+}
+
+/* Broken off: it can't be grabbed until it hangs again. */
+.box[data-loose] .card {
+  cursor: default;
+}
+
+/* The rope doesn't move then. A click switches the light. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    cursor: pointer;
+  }
+}
+
+.rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}

@@ -1,0 +1,193 @@
+/* All text here has a line height of 32px, the distance between the lines on the paper. */
+.paper {
+  position: relative;
+  z-index: 0;
+  padding: 54px 60px 40px 56px;
+}
+
+.title {
+  height: 128px;
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 0 0 64px 48px;
+}
+
+.job:last-child {
+  padding-bottom: 32px;
+}
+
+.line {
+  position: absolute;
+  left: 5px;
+  top: 17px;
+}
+
+.dot {
+  position: absolute;
+  left: 1px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border: 3.5px solid var(--blue);
+  border-radius: 50%;
+  background: var(--cream-paper);
+}
+
+.job:first-child .dot {
+  background: var(--blue);
+}
+
+/* With the space below, its height is a whole number of lines. */
+.logo {
+  position: relative;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* The white border is outside the box, so the logo keeps its size. */
+.print {
+  position: absolute;
+  inset: -7px;
+  padding: 7px;
+  background: var(--white-paper);
+  box-shadow:
+    1px 1px 2px rgb(6 10 18 / 0.35),
+    3px 5px 9px rgb(6 10 18 / 0.28);
+}
+
+/* The thin line shows where the print starts when the logo itself is white. */
+.picture {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(27 35 51 / 0.12);
+}
+
+.picture img {
+  flex: none;
+  max-width: none;
+}
+
+/* Only the top is taped, so the bottom comes up a little under the mouse. The tape stays where it is. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo {
+    perspective: 600px;
+  }
+
+  .print {
+    transform-origin: 50% 4px;
+    rotate: x 0deg;
+    transition:
+      rotate 0.55s var(--ease),
+      box-shadow 0.55s var(--ease);
+  }
+
+  .logo:hover .print {
+    rotate: x 9deg;
+    box-shadow:
+      1px 1px 2px rgb(6 10 18 / 0.32),
+      5px 8px 12px rgb(6 10 18 / 0.28);
+  }
+}
+
+.text {
+  min-width: 0;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.role {
+  flex-basis: 100%;
+}
+
+.who h2 {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+.when,
+.role,
+.intro {
+  font-size: 19px;
+  line-height: 32px;
+  color: var(--ink-body);
+}
+
+.role,
+.job:first-child .when {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.everything summary {
+  height: 32px;
+  line-height: 32px;
+}
+
+.everything summary span {
+  text-underline-offset: 5px;
+}
+
+.everything h3 {
+  margin-top: 32px;
+  font-size: 21px;
+  line-height: 32px;
+}
+
+.everything ul li {
+  font-size: 18.5px;
+}
+
+@media (max-width: 760px) {
+  .paper {
+    padding: 46px 18px 30px 16px;
+  }
+
+  .job {
+    padding-left: 34px;
+  }
+}
+
+@media (min-width: 761px) {
+  .paper {
+    transform: rotate(-0.38deg);
+  }
+}
+
+@media (min-width: 1180px) {
+  .job {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .who {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .role {
+    flex-basis: auto;
+    order: 1;
+  }
+
+  .when {
+    order: 2;
+  }
+
+  .text {
+    grid-area: 1 / 2 / span 2;
+  }
+}

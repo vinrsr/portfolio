@@ -1,0 +1,45 @@
+.desk {
+  min-height: 100vh;
+}
+
+.board {
+  position: relative;
+  padding: 26px 16px 48px;
+}
+
+.logo {
+  position: relative;
+  z-index: 4;
+  width: fit-content;
+  padding: 0 24px;
+}
+
+/* The sign falls in front of the papers. */
+.logo:has([data-loose]) {
+  z-index: 25;
+}
+
+/* From here the board is 1360px wide, scaled by --z (app/globals.css) to fit the window. */
+@media (min-width: 1180px) {
+  .desk {
+    /* Puts the 872px high home page in the middle, a bit higher on tall screens. The other pages start at the same height. */
+    padding-top: clamp(0px, calc((100vh - 28px - 872px * var(--z)) / 2), 110px);
+    /* 100vw counts the scrollbar, so the logo stays in place on pages with and without one. */
+    padding-left: calc((100vw - 28px - 1360px * var(--z)) / 2);
+  }
+
+  .board {
+    flex: none;
+    width: 1360px;
+    min-height: 872px;
+    padding: 0;
+    zoom: var(--z);
+  }
+
+  .logo {
+    position: absolute;
+    left: 40px;
+    top: 22px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,160 @@
+.paper {
+  --intro: var(--chalk-body);
+  --focus: var(--gold);
+
+  position: relative;
+  z-index: 0;
+  padding: 54px 56px 52px;
+  color: var(--chalk);
+}
+
+.title p {
+  line-height: 1.5;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: 20px 48px;
+  padding: 44px 0 6px;
+}
+
+.project + .project {
+  margin-top: 36px;
+  border-top: 1.5px solid rgb(255 255 255 / 0.42);
+}
+
+/* ---- The photo, printed with a white border ---- */
+
+.photo {
+  --pin-y: 7px;
+
+  position: relative;
+  z-index: 0;
+  padding: 10px;
+  background: var(--white-paper);
+  box-shadow: var(--paper-shadow-box);
+  /* The pin. */
+  transform-origin: var(--pin-x) var(--pin-y);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- The words ---- */
+
+.text {
+  min-width: 0;
+}
+
+.line {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.body {
+  margin: 8px 0 6px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--chalk-body);
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 10px 0 12px;
+  padding: 10px 0;
+  border: solid rgb(255 255 255 / 0.42);
+  border-width: 1.5px 0;
+}
+
+.result p:first-child {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.result p:last-child {
+  flex: 1 1 230px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--chalk-body);
+}
+
+.paper .points {
+  --dash: var(--gold);
+}
+
+.paper .points li {
+  line-height: 1.55;
+  color: var(--chalk-body);
+}
+
+.paper .points li > span {
+  top: 14px;
+}
+
+.used {
+  margin-top: 10px;
+  font-size: 17.5px;
+  line-height: 1.5;
+  color: var(--chalk-body);
+}
+
+.used b {
+  color: var(--chalk);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 12px;
+}
+
+.paper .links > * {
+  position: relative;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+@media (min-width: 761px) {
+  .paper {
+    transform: rotate(-0.38deg);
+  }
+
+  .project:nth-of-type(even) .photo {
+    order: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .paper {
+    padding: 46px 20px 36px;
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 36px;
+  }
+
+  .photo {
+    padding: 8px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .project {
+    gap: 20px 56px;
+  }
+}
