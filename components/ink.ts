@@ -4,6 +4,8 @@
  * scrolls together with its paper. Nothing is saved or sent.
  */
 
+import { smooth, type Dot } from './smooth';
+
 export type Tool = 'draw' | 'erase';
 export type Tone = 'chalk' | keyof typeof PENS;
 type Point = { x: number; y: number };
@@ -63,7 +65,7 @@ function measure({ corners, canvas }: Layer) {
     const dy = y - start.y;
     return { x: (dx * cos + dy * sin) * scale, y: (dy * cos - dx * sin) * scale };
   };
-  return { width, height, scale, place };
+  return { width, height, scale, place, start, cos, sin };
 }
 
 function createLayer(surface: HTMLElement): Layer | null {
@@ -84,7 +86,8 @@ function createLayer(surface: HTMLElement): Layer | null {
   const layer = { box, corners, canvas, context };
   attach(layer, surface);
   const { width, height } = measure(layer);
-  const sharpness = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (width * height)));
+  // Twice as many pixels as a normal screen, so lines on a turned or scaled paper stay crisp too.
+  const sharpness = Math.min(2, Math.sqrt(MAX_PIXELS / (width * height)));
   canvas.width = Math.max(1, Math.round(width * sharpness));
   canvas.height = Math.max(1, Math.ceil(height * sharpness));
   return layer;
@@ -122,7 +125,12 @@ export function createInk(board: HTMLElement) {
   let last: Point | null = null;
   let middle: Point | null = null;
   let thickness = 1;
+  /** The line that is being drawn, and what every layer looked like before it. */
+  let line: Dot[] = [];
+  const before = new Map<Layer, { copy: HTMLCanvasElement; place: string }>();
   let picked: string | null = null;
+  /** Goes up with every change, so the glow knows when to paint again. */
+  let version = 0;
 
   const layerOf = (surface: HTMLElement) => {
     let layer = layers.get(surface) ?? null;
@@ -176,7 +184,22 @@ export function createInk(board: HTMLElement) {
     context.stroke();
   };
 
+  const placeOf = (layer: Layer) => {
+    const { start, width, sin } = measure(layer);
+    return [start.x, start.y, width, sin * 100].map(Math.round).join();
+  };
+
+  const remember = (layer: Layer) => {
+    if (before.has(layer)) return;
+    const copy = document.createElement('canvas');
+    copy.width = layer.canvas.width;
+    copy.height = layer.canvas.height;
+    copy.getContext('2d')?.drawImage(layer.canvas, 0, 0);
+    before.set(layer, { copy, place: placeOf(layer) });
+  };
+
   const stroke = (from: Point, bend: Point, to: Point) => {
+    version++;
     if (tool === 'erase') {
       for (const layer of layers.values()) {
         if (!layer.box.isConnected) continue;
@@ -190,16 +213,34 @@ export function createInk(board: HTMLElement) {
     const surface = surfaceAt(bend);
     const layer = surface && layerOf(surface);
     if (!layer) return;
+    remember(layer);
     const { place, scale } = measure(layer);
     const tone = toneOf(surface);
     const color = picked ?? colorOf(tone);
     if (tone === 'chalk') {
       drawChalk(layer, curve(place(from), place(bend), place(to), 1.1 * scale), scale, color);
     } else {
-      // A fast line is thinner, like with a real pen.
-      const speed = Math.hypot(to.x - from.x, to.y - from.y);
-      thickness += (Math.max(0.6, 1.15 - speed / 55) - thickness) * 0.3;
       drawLine(layer, place(from), place(bend), place(to), PEN_WIDTH * thickness * scale, color);
+    }
+  };
+
+  /** Draws the finished line again, a little smoother. Not when the page was scrolled halfway: then it doesn't fit anymore. */
+  const correct = () => {
+    const still = [...before].every(([layer, { place }]) => layer.box.isConnected && placeOf(layer) === place);
+    const better = still ? smooth(line) : line;
+    if (better === line) return;
+    for (const [{ canvas, context }, { copy }] of before) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(copy, 0, 0);
+    }
+    let from: Point = better[0];
+    for (let i = 1; i < better.length; i++) {
+      const bend = better[i - 1];
+      const next = better[i];
+      const to = i === better.length - 1 ? next : { x: (bend.x + next.x) / 2, y: (bend.y + next.y) / 2 };
+      thickness = bend.width;
+      stroke(from, bend, to);
+      from = to;
     }
   };
 
@@ -210,22 +251,34 @@ export function createInk(board: HTMLElement) {
       picked = color;
       thickness = 1;
       last = middle = point;
+      line = [{ ...point, width: 1 }];
+      before.clear();
       // A dot, also without moving.
       stroke(point, point, { x: point.x + 0.1, y: point.y });
     },
     move(point: Point) {
       if (!last || !middle || Math.hypot(point.x - last.x, point.y - last.y) < 1) return;
       const between = { x: (last.x + point.x) / 2, y: (last.y + point.y) / 2 };
+      // A fast line is thinner, like with a real pen.
+      const speed = Math.hypot(between.x - middle.x, between.y - middle.y);
+      thickness += (Math.max(0.6, 1.15 - speed / 55) - thickness) * 0.3;
+      line.push({ ...point, width: thickness });
       stroke(middle, last, between);
       last = point;
       middle = between;
     },
     end() {
-      if (last && middle) stroke(middle, last, last);
+      if (last && middle) {
+        stroke(middle, last, last);
+        if (tool === 'draw') correct();
+      }
+      before.clear();
+      line = [];
       last = middle = null;
     },
     /** Cleans the page that is open. */
     clean() {
+      version++;
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       for (const [surface, { box }] of layers) {
         if (!box.isConnected) continue;
@@ -233,6 +286,61 @@ export function createInk(board: HTMLElement) {
         if (calm) box.remove();
         else box.animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' }).finished.then(() => box.remove(), () => box.remove());
       }
+    },
+    /** The light is off: shows every drawing on a canvas above the dark, with a glow. Gives back how to stop. */
+    glow(canvas: HTMLCanvasElement) {
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      const [half, quarter, halo] = [2, 4, 4].map((small) => ({ small, copy: document.createElement('canvas') }));
+      let frame = 0;
+      let seen = '';
+      const paint = () => {
+        frame = requestAnimationFrame(paint);
+        const shown = [...layers].filter(([, { box }]) => box.isConnected).map(([surface, layer]) => ({ surface, layer, at: measure(layer) }));
+        const menu = document.querySelector('nav');
+        const strip = menu && getComputedStyle(menu).position === 'sticky' ? menu.getBoundingClientRect().bottom + 24 : 0;
+        // The size of the canvas itself: the window also counts the scrollbar.
+        const { clientWidth, clientHeight } = canvas;
+        const now = [version, clientWidth, clientHeight, strip, ...shown.map(({ at }) => [at.start.x, at.start.y, at.sin, at.width].map((n) => n.toFixed(2)))].join();
+        if (now === seen) return;
+        seen = now;
+        const sharp = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(clientWidth * sharp);
+        canvas.height = Math.round(clientHeight * sharp);
+        const show = (list: typeof shown) => {
+          for (const { layer, at } of list) {
+            const size = sharp / at.scale;
+            context.setTransform(at.cos * size, at.sin * size, -at.sin * size, at.cos * size, at.start.x * sharp, at.start.y * sharp);
+            context.drawImage(layer.canvas, 0, 0);
+          }
+          context.setTransform(1, 0, 0, 1, 0, 0);
+        };
+        const isMenu = ({ surface }: { surface: HTMLElement }) => menu?.contains(surface) ?? false;
+        // While scrolling, the strip with the menu covers what's behind it.
+        show(shown.filter((item) => !isMenu(item)));
+        if (strip > 0) context.clearRect(0, 0, canvas.width, strip * sharp);
+        show(shown.filter(isMenu));
+        // Blurred on a small copy, which is a lot less work. Older browsers can't blur here and get a smaller glow.
+        for (const { small, copy } of [half, quarter, halo]) {
+          copy.width = Math.ceil(clientWidth / small);
+          copy.height = Math.ceil(clientHeight / small);
+        }
+        half.copy.getContext('2d')?.drawImage(canvas, 0, 0, half.copy.width, half.copy.height);
+        quarter.copy.getContext('2d')?.drawImage(half.copy, 0, 0, quarter.copy.width, quarter.copy.height);
+        const soft = halo.copy.getContext('2d');
+        if (soft) {
+          for (const blur of [1.2, 3]) {
+            soft.filter = `blur(${blur}px)`;
+            soft.drawImage(quarter.copy, 0, 0);
+          }
+        }
+        // Behind the lines, so they keep their own color.
+        context.globalCompositeOperation = 'destination-over';
+        context.drawImage(halo.copy, 0, 0, canvas.width, canvas.height);
+        context.globalCompositeOperation = 'source-over';
+      };
+      paint();
+      return () => cancelAnimationFrame(frame);
     },
     /** Another page opened: its drawings come back. */
     show(page: string) {

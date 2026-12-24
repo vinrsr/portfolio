@@ -13,8 +13,8 @@
   color: var(--ink);
   cursor: grab;
   user-select: none;
-  /* A finger can still scroll the page up and down over the sign. */
-  touch-action: pan-y;
+  /* A finger can pull it too, so the page doesn't scroll from here. */
+  touch-action: none;
   transform: rotate(-1.4deg);
   /* The hole in the sign. */
   transform-origin: 94px 13px;
@@ -41,6 +41,18 @@
 
 .dot {
   color: var(--blue-dark);
+}
+
+/* Broken off: it can't be grabbed until it hangs again. */
+.box[data-loose] .card {
+  cursor: default;
+}
+
+/* The rope doesn't move then. A click switches the light. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    cursor: pointer;
+  }
 }
 
 .rope {

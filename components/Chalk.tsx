@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { labels } from '@/content/site';
 import { colorOf, createInk, toneAt, type Ink, type Tone, type Tool } from './ink';
+import { useDark } from './lightSwitch';
 import styles from './Chalk.module.css';
 
 /** Easy to see on the board and on most papers. */
@@ -34,6 +35,8 @@ export function Chalk() {
   const pathname = usePathname();
   const ink = useRef<Ink | null>(null);
   const drawing = useRef<number | null>(null);
+  const glow = useRef<HTMLCanvasElement>(null);
+  const dark = useDark();
   const [tool, setTool] = useState<Tool | null>(null);
   /** Empty: the color that fits the paper. */
   const [color, setColor] = useState<string | null>(null);
@@ -51,6 +54,10 @@ export function Chalk() {
     ink.current ??= createInk(board);
     return ink.current.show(pathname);
   }, [pathname]);
+
+  useEffect(() => {
+    if (dark && glow.current) return ink.current?.glow(glow.current);
+  }, [dark]);
 
   useEffect(() => {
     if (!tool) return;
@@ -97,6 +104,7 @@ export function Chalk() {
 
   return (
     <>
+      {dark && <canvas ref={glow} aria-hidden="true" className={styles.glow} />}
       {tool && (
         <div
           key={tool}
