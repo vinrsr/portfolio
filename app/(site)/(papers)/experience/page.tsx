@@ -22,7 +22,7 @@ const tapes: [at: number, tilt: number][] = [[46, -5], [54, 4], [44, -3], [57, 5
 export default function ExperiencePage() {
   return (
     <>
-      <section className={styles.paper}>
+      <section data-ink="pen" className={styles.paper}>
         <Sheet tone="cream" edge="experience" below={{ edge: 'experienceBelow', tilt: 0.75 }} lines="page" />
         <CornerTapes
           left={[3, -38, 0.8]}

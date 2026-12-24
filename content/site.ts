@@ -126,6 +126,19 @@ export const labels = {
   openPicture: 'Open the picture bigger',
   closePicture: 'Close the picture',
   download: 'Download PDF',
+  takeChalk: 'Pick up the chalk and draw',
+  chalk: 'Chalk',
+  eraser: 'Eraser',
+  cleanBoard: 'Clean all',
+  colors: 'Color',
+  autoColor: 'Automatic',
+  anyColor: 'Pick any color',
+  white: 'White',
+  yellow: 'Yellow',
+  orange: 'Orange',
+  pink: 'Pink',
+  lightBlue: 'Light blue',
+  dropChalk: 'Done',
 };
 
 export const jobs: Job[] = [

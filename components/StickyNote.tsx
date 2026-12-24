@@ -6,7 +6,7 @@ export function StickyNote({ children }: { children: ReactNode }) {
   return (
     <section className={styles.note}>
       <span aria-hidden="true" className={styles.cornerShadow} />
-      <div className={styles.paper}>{children}</div>
+      <div data-ink="pen" className={styles.paper}>{children}</div>
     </section>
   );
 }

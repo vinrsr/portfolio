@@ -77,7 +77,7 @@ function PaperTitle({ name, doodle, size }: { name: keyof typeof handwriting; do
 
 function ExperiencePaper() {
   return (
-    <Link href="/experience" data-swing="1.1" className={`${styles.paper} ${styles.experience}`}>
+    <Link href="/experience" data-ink="pen" data-swing="1.1" className={`${styles.paper} ${styles.experience}`}>
       <Opening />
       <span aria-hidden="true" className={styles.sheet}>
         <svg width="100%" height="100%" viewBox="0 0 262 408" preserveAspectRatio="none">
@@ -148,7 +148,7 @@ function Result({ from, title, where, to }: { from: string; title: string; where
 
 function HighlightsPaper() {
   return (
-    <Link href="/highlights" data-swing="1.1" className={`${styles.paper} ${styles.highlights}`}>
+    <Link href="/highlights" data-ink="pen" data-swing="1.1" className={`${styles.paper} ${styles.highlights}`}>
       <Opening />
       <span aria-hidden="true" className={styles.sheet}>
         <span className={styles.foldedSheet} />
@@ -166,7 +166,7 @@ function HighlightsPaper() {
 
 function SkillsPaper() {
   return (
-    <Link href="/skills" data-swing="1.1" className={`${styles.paper} ${styles.skills}`}>
+    <Link href="/skills" data-ink="pen" data-swing="1.1" className={`${styles.paper} ${styles.skills}`}>
       <Opening />
       <span aria-hidden="true" className={styles.sheet}>
         <svg width="100%" height="100%" viewBox="0 0 314 366" preserveAspectRatio="none">
@@ -214,7 +214,7 @@ function SkillsPaper() {
 
 function ProjectsPaper() {
   return (
-    <Link href="/projects" data-swing="1.1" className={`${styles.paper} ${styles.projects}`}>
+    <Link href="/projects" data-ink="white-pen" data-swing="1.1" className={`${styles.paper} ${styles.projects}`}>
       <Opening />
       <span aria-hidden="true" className={styles.sheet}>
         <span className={`${styles.blueprintBack} ${edges.homeProjectsBack}`} />
@@ -238,7 +238,7 @@ function ProjectsPaper() {
 
 function ContactNote() {
   return (
-    <div className={`${styles.paper} ${styles.contact}`}>
+    <div data-ink="pen" className={`${styles.paper} ${styles.contact}`}>
       <span aria-hidden="true" className={styles.stickyNote}>
         <span />
         <span />
@@ -266,7 +266,7 @@ function ContactNote() {
 
 function ResumePaper() {
   return (
-    <div data-swing="1.1" className={`${styles.paper} ${styles.resume}`}>
+    <div data-ink="pen" data-swing="1.1" className={`${styles.paper} ${styles.resume}`}>
       <span aria-hidden="true" className={styles.sheet}>
         <span className={`${styles.brownPaper} ${edges.homeResume}`} />
       </span>

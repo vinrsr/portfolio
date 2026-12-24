@@ -46,7 +46,7 @@ export default function ContactPage() {
           <p className={styles.location}>{profile.location}</p>
         </StickyNote>
 
-        <div data-swing="1.1" className={styles.resume}>
+        <div data-ink="pen" data-swing="1.1" className={styles.resume}>
           <Sheet tone="brown" edge="contactResume" />
           <Pin color="blue" />
           <div>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function SkillsPage() {
   return (
     <>
-      <section className={styles.skills}>
+      <section data-ink="pen" className={styles.skills}>
         <Sheet tone="white" edge="skills" below={{ edge: 'skillsBelow', tilt: -0.9 }} lines="page" margin />
         <CornerTapes left={[11, -7, 0.85]} right={[80, 2, 1.25]} />
         <PageTitle
@@ -38,7 +38,7 @@ export default function SkillsPage() {
         </ol>
       </section>
 
-      <section className={styles.how}>
+      <section data-ink="pen" className={styles.how}>
         <Sheet tone="cream" edge="skillsHow" />
         <CornerTapes left={[19, 3, 1.15]} right={[93, 82, 0.58]} />
         <h2>
@@ -72,7 +72,7 @@ export default function SkillsPage() {
         </ol>
       </section>
 
-      <section className={styles.tools}>
+      <section data-ink="white-pen" className={styles.tools}>
         <Sheet tone="blueprint" edge="skillsTools" />
         <CornerTapes
           left={[3, -39, 0.72]}

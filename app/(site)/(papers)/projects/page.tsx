@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/projects' },
 };
 
-type Look = { title?: keyof typeof handwriting; pin: PinColor; pinAt: number };
+type Look = { title?: keyof typeof handwriting; pin: PinColor; pinAt: number; ink?: 'gold-pen' };
 
-// Each name is a drawing of its own. `pinAt` is where the pin sits along the white top border, in percent.
+// Each name is a drawing of its own. `pinAt` is where the pin sits along the white top border, in percent. `ink`: a gold pen for dark pictures.
 // The photo hangs from it: it leans to its heavier side and swings around the pin.
 const looks: Record<string, Look> = {
   CekHarga: { title: 'projectsCekHarga', pin: 'red', pinAt: 57 },
-  WatchYourAPI: { title: 'projectsWatchYourAPI', pin: 'gold', pinAt: 61 },
-  Folia: { title: 'projectsFolia', pin: 'pink', pinAt: 46 },
+  WatchYourAPI: { title: 'projectsWatchYourAPI', pin: 'gold', pinAt: 61, ink: 'gold-pen' },
+  Folia: { title: 'projectsFolia', pin: 'pink', pinAt: 46, ink: 'gold-pen' },
   ShortKing: { title: 'projectsShortKing', pin: 'blue', pinAt: 55 },
 };
 const plainLook: Look = { pin: 'gold', pinAt: 54 };
@@ -36,7 +36,7 @@ const LEAN = 0.25;
 export default function ProjectsPage() {
   return (
     <>
-      <section className={styles.paper}>
+      <section data-ink="white-pen" className={styles.paper}>
         <Sheet tone="blueprint" edge="projects" below={{ edge: 'projectsBelow', tilt: 0.7 }} />
         <CornerTapes left={[10, 5, 0.8]} right={[86, -4, 1.2]} bottom={[[3, 38, 0.82], [97, -43, 0.74]]} />
         <PageTitle title="projectsProjects" intro={intros.projects} doodle="rocket" doodleSize={96} className={styles.title} />
@@ -56,6 +56,7 @@ function ProjectEntry({ project, isFirst }: { project: Project; isFirst: boolean
   return (
     <article className={`${styles.project} reveal`}>
       <figure
+        data-ink={look.ink ?? 'pen'}
         data-swing="2.4"
         className={styles.photo}
         style={{ transform: `rotate(${lean}deg)`, '--pin-x': `${look.pinAt}%` } as CSSProperties}

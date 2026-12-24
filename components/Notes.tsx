@@ -97,6 +97,7 @@ export function Notes() {
               key={href}
               href={href}
               aria-current={isCurrent ? 'page' : undefined}
+              data-ink={tone === 'blueprint' ? 'white-pen' : 'pen'}
               data-swing={isCurrent || tone === 'sticky' ? undefined : ''}
               className={`${styles.note} ${styles[tone]} ${isCurrent ? styles.current : ''}`}
               style={

@@ -5,7 +5,7 @@ import styles from './Board.module.css';
 /** The dark pinboard with its wooden frame. */
 export function Board({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`${styles.board} ${className}`}>
+    <div data-ink="chalk" data-ink-board className={`${styles.board} ${className}`}>
       <svg aria-hidden="true" width="100%" height="100%" className={styles.fibre}>
         <defs>
           <pattern id="fibre" width="260" height="260" patternUnits="userSpaceOnUse">

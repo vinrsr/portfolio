@@ -35,7 +35,7 @@ const papers: { edge: string; tilt: number; tapes: ComponentProps<typeof CornerT
 export default function HighlightsPage() {
   return (
     <>
-      <section className={styles.paper}>
+      <section data-ink="pen" className={styles.paper}>
         <Sheet tone="white" edge="highlights" below={{ edge: 'highlightsBelow', tilt: 0.8 }} />
         <CornerTapes
           left={[3, -41, 0.75]}
@@ -63,7 +63,7 @@ export default function HighlightsPage() {
           {moreHighlights.map(({ company, items }, i) => {
             const { edge, tilt, tapes } = papers[i % papers.length];
             return (
-              <div key={company} className={styles.company} style={{ transform: `rotate(${tilt}deg)` }}>
+              <div key={company} data-ink="pen" className={styles.company} style={{ transform: `rotate(${tilt}deg)` }}>
                 <Sheet tone="cream" edge={edge} lines="list" />
                 <CornerTapes {...tapes} />
                 <h3>{company}</h3>

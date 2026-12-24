@@ -32,7 +32,7 @@ export function Logo() {
 
   return (
     <div ref={box} className={styles.box}>
-      <div ref={card} className={styles.card}>
+      <div ref={card} data-ink="pen" className={styles.card}>
         <svg aria-hidden="true" width="184" height="68" viewBox="0 46 184 68" className={styles.paper}>
           <path d="M2 48 L92 46.5 L183 48 L182 112 L90 113.5 L3 112Z" fill="#FEFDFA" />
           <ellipse cx="94" cy="59" rx="8" ry="7.4" fill="#18212E" />
