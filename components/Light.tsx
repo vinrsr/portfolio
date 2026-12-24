@@ -13,8 +13,9 @@ export function Light() {
     const element = night.current;
     if (!dark || !element) return;
     const shine = (x: number, y: number) => {
-      element.style.setProperty('--x', `${x}px`);
-      element.style.setProperty('--y', `${y}px`);
+      // The mouse can be outside the window while it drags something. From there the light can't be seen, so it waits just
+      // past the edge, or the dark would slide off the other side. In CSS, so it's also right after a resize.
+      element.style.translate = `clamp(-340px, ${x}px, 100vw + 340px) clamp(-340px, ${y}px, 100vh + 340px)`;
     };
     const onPointer = (event: PointerEvent) => shine(event.clientX, event.clientY);
     // Touch events keep coming while the page scrolls, pointer events don't.

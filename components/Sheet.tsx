@@ -21,6 +21,19 @@ const blueprintGrid =
 
 const lineColor = { white: '#C8D2DF', cream: '#E0CE9B', blueprint: '', brown: '' };
 
+/**
+ * Looks like `--paper-shadow`. That one has to blur the whole paper again for every frame while a story opens, and this
+ * is a lot less work: a soft shadow of a simple box, and a thin dark line that follows the torn edge.
+ */
+function Shadow({ edge }: { edge: string }) {
+  return (
+    <>
+      <span className={styles.shadow} />
+      <span className={`${styles.paper} ${styles.rim} ${edges[edge]}`} />
+    </>
+  );
+}
+
 /** The paper behind a section. The section itself needs `position: relative; z-index: 0`. */
 export function Sheet({ tone, edge, below, lines, margin }: Props) {
   return (
@@ -31,10 +44,12 @@ export function Sheet({ tone, edge, below, lines, margin }: Props) {
           className={`${styles.layer} ${styles.below}`}
           style={{ transform: `rotate(${below.tilt}deg)` }}
         >
+          <Shadow edge={below.edge} />
           <span className={`${styles.paper} ${styles[`${tone}Below`]} ${edges[below.edge]}`} />
         </span>
       )}
       <span aria-hidden="true" className={styles.layer}>
+        <Shadow edge={edge} />
         <span className={`${styles.paper} ${styles[tone]} ${edges[edge]}`}>
           {(lines || tone === 'blueprint') && (
             <svg width="100%" height="100%" className={styles.pattern}>

@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { labels } from '@/content/site';
-import { colorOf, createInk, toneAt, type Ink, type Tone, type Tool } from './ink';
+import { colorOf, createInk, toneAt, warmUp, type Ink, type Tone, type Tool } from './ink';
 import { useDark } from './lightSwitch';
 import styles from './Chalk.module.css';
 
@@ -61,6 +61,7 @@ export function Chalk() {
 
   useEffect(() => {
     if (!tool) return;
+    warmUp();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setTool(null);
     };

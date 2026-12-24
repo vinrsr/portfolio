@@ -2,7 +2,18 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  filter: var(--paper-shadow);
+}
+
+/* Smaller than the paper, so it never shows through the torn edge. The shadow itself is as big as the paper. */
+.shadow {
+  position: absolute;
+  inset: 9px;
+  box-shadow: 7px 10px 24px 6px rgb(6 10 18 / 0.42);
+}
+
+.rim {
+  background: rgb(6 10 18 / 0.45);
+  translate: 1.4px 1.4px;
 }
 
 .below {

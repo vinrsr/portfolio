@@ -43,6 +43,11 @@
   color: var(--blue-dark);
 }
 
+/* Only while it moves: the browser then doesn't draw the board again for every frame. */
+.box[data-moving] :is(.card, .rope) {
+  will-change: transform;
+}
+
 /* Broken off: it can't be grabbed until it hangs again. */
 .box[data-loose] .card {
   cursor: default;

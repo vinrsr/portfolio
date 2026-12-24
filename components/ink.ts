@@ -117,6 +117,16 @@ function grow(layer: Layer) {
   context.drawImage(copy, 0, 0);
 }
 
+let warm = false;
+/** The first canvas of a visit takes a moment to start. Done when the chalk is picked up, so the first line isn't late. */
+export function warmUp() {
+  if (warm) return;
+  warm = true;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  canvas.getContext('2d')?.fillRect(0, 0, 512, 512);
+}
+
 export function createInk(board: HTMLElement) {
   const layers = new Map<HTMLElement, Layer>();
   /** Drawings of the pages that are not open now. The board is one element on every page, so it's kept here too. */
@@ -198,7 +208,8 @@ export function createInk(board: HTMLElement) {
     before.set(layer, { copy, place: placeOf(layer) });
   };
 
-  const stroke = (from: Point, bend: Point, to: Point) => {
+  /** `known` and `measured` save looking everything up again while a finished line is redrawn: nothing moves then. */
+  const stroke = (from: Point, bend: Point, to: Point, known?: HTMLElement | null, measured?: Map<Layer, ReturnType<typeof measure>>) => {
     version++;
     if (tool === 'erase') {
       for (const layer of layers.values()) {
@@ -210,11 +221,13 @@ export function createInk(board: HTMLElement) {
       }
       return;
     }
-    const surface = surfaceAt(bend);
+    const surface = known === undefined ? surfaceAt(bend) : known;
     const layer = surface && layerOf(surface);
     if (!layer) return;
     remember(layer);
-    const { place, scale } = measure(layer);
+    const size = measured?.get(layer) ?? measure(layer);
+    measured?.set(layer, size);
+    const { place, scale } = size;
     const tone = toneOf(surface);
     const color = picked ?? colorOf(tone);
     if (tone === 'chalk') {
@@ -233,13 +246,23 @@ export function createInk(board: HTMLElement) {
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(copy, 0, 0);
     }
+    // Looks at every fourth point. Only between two different papers it looks at the points in between too.
+    const surfaces: (HTMLElement | null)[] = [];
+    for (let i = 0; i < better.length; i += 4) surfaces[i] = surfaceAt(better[i]);
+    const surfaceOf = (i: number) => {
+      if (i % 4 === 0) return surfaces[i];
+      const before = surfaces[i - (i % 4)];
+      const after = surfaces[i - (i % 4) + 4];
+      return before === after ? before : surfaceAt(better[i]);
+    };
+    const measured = new Map<Layer, ReturnType<typeof measure>>();
     let from: Point = better[0];
     for (let i = 1; i < better.length; i++) {
       const bend = better[i - 1];
       const next = better[i];
       const to = i === better.length - 1 ? next : { x: (bend.x + next.x) / 2, y: (bend.y + next.y) / 2 };
       thickness = bend.width;
-      stroke(from, bend, to);
+      stroke(from, bend, to, surfaceOf(i - 1), measured);
       from = to;
     }
   };

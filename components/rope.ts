@@ -415,11 +415,13 @@ export function createRope({ box, card, strands, knots, threads, onPull }: Parts
     const moving = state !== 'whole' || points.some((p) => Math.abs(p.x - p.px) + Math.abs(p.y - p.py) > 0.02);
     calm = moving || held ? 0 : calm + 1;
     frame = calm > 40 ? 0 : requestAnimationFrame(tick);
+    if (!frame) delete box.dataset.moving;
   }
 
   function wake() {
     calm = 0;
     if (frame) return;
+    box.dataset.moving = '';
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -496,6 +498,7 @@ export function createRope({ box, card, strands, knots, threads, onPull }: Parts
       window.removeEventListener('resize', onResize);
       delete card.dataset.held;
       delete box.dataset.loose;
+      delete box.dataset.moving;
       card.style.transform = '';
       threads.setAttribute('d', '');
       for (const knot of knots.children) knot.setAttribute('display', 'none');

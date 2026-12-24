@@ -1,12 +1,17 @@
-/* Above the papers and the menu, below the chalk and its box. Clicks go through it. */
+/* Above the papers and the menu, below the chalk and its box. Clicks go through it.
+   Twice as big as the window with the light in its middle: it moves as a whole, so it's drawn only once. The extra
+   340px is a bit more than the radius of the light, see Light.tsx. */
 .night {
   position: fixed;
-  inset: 0;
+  left: calc(-100vw - 340px);
+  top: calc(-100vh - 340px);
+  width: calc(200vw + 680px);
+  height: calc(200vh + 680px);
   z-index: 30;
   pointer-events: none;
   /* Not completely dark, so the papers can still be found. */
   background: radial-gradient(
-    circle clamp(190px, 24vw, 330px) at var(--x, 50%) var(--y, 50%),
+    circle clamp(190px, 24vw, 330px),
     rgb(255 226 160 / 0.13) 0%,
     rgb(255 226 160 / 0.08) 45%,
     rgb(60 50 40 / 0.22) 66%,
@@ -22,6 +27,7 @@
 }
 
 .night[data-on] {
+  will-change: translate;
   opacity: 1;
   visibility: visible;
   transition: opacity 0.09s linear;
