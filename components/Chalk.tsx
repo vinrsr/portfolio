@@ -92,6 +92,8 @@ export function Chalk() {
       }
     }
     if (drawing.current !== event.pointerId) return;
+    // The browser didn't tell that the button was let go, for example because a menu opened.
+    if (!event.buttons) return onUp(event);
     const all = event.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const { clientX: x, clientY: y } of all.length ? all : [event]) ink.current?.move({ x, y });
   };

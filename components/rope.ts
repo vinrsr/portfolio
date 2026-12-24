@@ -436,6 +436,8 @@ export function createRope({ box, card, strands, knots, threads, onPull }: Parts
 
   function onMove(event: PointerEvent) {
     if (!held || event.pointerId !== held.id) return;
+    // The browser didn't tell that the button was let go, for example because a menu opened.
+    if (!event.buttons) return onUp(event);
     const at = toBox(event.clientX, event.clientY);
     target = { x: at.x + held.dx, y: at.y + held.dy };
     trail = [...trail.filter((t) => event.timeStamp - t.time < 90), { ...target, time: event.timeStamp }];

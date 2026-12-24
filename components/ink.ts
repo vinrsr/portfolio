@@ -344,6 +344,8 @@ export function createInk(board: HTMLElement) {
     },
     /** Another page opened: its drawings come back. */
     show(page: string) {
+      // The board stays in the same place on every page, so the glow wouldn't notice the change.
+      version++;
       const found = [...document.querySelectorAll<HTMLElement>('main [data-ink]')];
       for (const [key, layer] of pages.get(page) ?? []) {
         const surface = key === 'board' ? board : found[key];
