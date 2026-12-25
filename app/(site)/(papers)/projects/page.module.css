@@ -51,6 +51,12 @@
   min-width: 0;
 }
 
+/* A name without a drawing, as big as the drawn ones. */
+.text h2 {
+  font-size: 40px;
+  line-height: 46px;
+}
+
 .line {
   font-size: 21px;
   font-weight: 700;

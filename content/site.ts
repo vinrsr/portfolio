@@ -6,6 +6,7 @@ import type { StaticImageData } from 'next/image';
 import cekharga from '@/public/projects/cekharga.png';
 import cekhargaDemo from '@/public/projects/cekharga-demo.webp';
 import folia from '@/public/projects/folia.png';
+import ohthisai from '@/public/projects/ohthisai.png';
 import shortking from '@/public/projects/shortking.png';
 import watchyourapi from '@/public/projects/watchyourapi.png';
 
@@ -97,7 +98,7 @@ export const descriptions = {
   experience: 'Where I’ve worked: Star Capital, Quickbill, Moladin, vOffice, ISYS and Coca-Cola Amatil.',
   highlights: 'Monthly reports in one week instead of about two, loan approvals in 2 days instead of 7, and an AI assistant that never guesses a number.',
   skills: 'What I can do for you, how I work with AI, and the tools I use.',
-  projects: 'CekHarga, WatchYourAPI, Folia and ShortKing: built in my own time, to try ideas and learn.',
+  projects: 'CekHarga, WatchYourAPI, Folia, ShortKing and Oh, This AI: built in my own time, to try ideas and learn.',
   contact: 'Open to full-time and freelance work. My email, LinkedIn, GitHub and resume. Based in Bekasi, Indonesia.',
 };
 
@@ -572,6 +573,24 @@ export const projects: Project[] = [
     used: 'Go, Claude, RAG, PostgreSQL, React',
     links: [
       { label: 'See the code', href: 'https://github.com/vinrsr/cek-harga' },
+    ],
+  },
+  {
+    name: 'Oh, This AI',
+    homeLine: 'How AI works, in pictures',
+    image: ohthisai,
+    imageAlt: 'Oh, This AI: the home page, with the line “You send a message to AI. What happens?” next to a ball of blue dots',
+    line: 'Shows how AI works, in simple pictures.',
+    text: 'You send a message to AI. What happens? It’s for people who use AI every day but never looked behind the chat box. You only press Next. And the name? Say it fast: odyssey.',
+    points: [
+      'Seven topics, each with a two-question quiz',
+      'Everyday examples, like traffic jams and fried rice',
+      'In English and Indonesian',
+    ],
+    used: 'HTML, CSS, JavaScript',
+    links: [
+      { label: 'Open it', href: 'https://ohthisai.vinrsr.com/' },
+      { label: 'See the code', href: 'https://github.com/vinrsr/ohthisai' },
     ],
   },
   {

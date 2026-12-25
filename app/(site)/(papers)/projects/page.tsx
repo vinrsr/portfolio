@@ -24,6 +24,7 @@ type Look = { title?: keyof typeof handwriting; pin: PinColor; pinAt: number; in
 // The photo hangs from it: it leans to its heavier side and swings around the pin.
 const looks: Record<string, Look> = {
   CekHarga: { title: 'projectsCekHarga', pin: 'red', pinAt: 57 },
+  'Oh, This AI': { pin: 'blue', pinAt: 47 },
   WatchYourAPI: { title: 'projectsWatchYourAPI', pin: 'gold', pinAt: 61, ink: 'gold-pen' },
   Folia: { title: 'projectsFolia', pin: 'pink', pinAt: 46, ink: 'gold-pen' },
   ShortKing: { title: 'projectsShortKing', pin: 'blue', pinAt: 55 },
