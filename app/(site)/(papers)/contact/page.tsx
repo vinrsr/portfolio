@@ -32,7 +32,6 @@ export default function ContactPage() {
             doodleSize={112}
             className={styles.title}
           />
-          <p className={styles.openTo}>{profile.openTo}</p>
           <p className={styles.way}>
             <span>Email</span>
             <a href={`mailto:${profile.email}`} className="link">{profile.email}</a>

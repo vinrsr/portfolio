@@ -8,14 +8,7 @@
 /* ---- On the sticky note ---- */
 
 .title {
-  margin-bottom: 2px;
-}
-
-.openTo {
   margin-bottom: 20px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.5;
 }
 
 .title p {

@@ -71,7 +71,6 @@ export const profile = {
   github: 'https://github.com/vinrsr',
   githubName: 'vinrsr',
   location: 'Based in Bekasi, Indonesia.',
-  openTo: 'Open to full-time and freelance work.',
   resume: '/kevin-ramadhan-resume.pdf',
 };
 
@@ -99,7 +98,7 @@ export const descriptions = {
   highlights: 'Monthly reports in one week instead of about two, loan approvals in 2 days instead of 7, and an AI assistant that never guesses a number.',
   skills: 'What I can do for you, how I work with AI, and the tools I use.',
   projects: 'CekHarga, WatchYourAPI, Folia, ShortKing and Oh, This AI: built in my own time, to try ideas and learn.',
-  contact: 'Open to full-time and freelance work. My email, LinkedIn, GitHub and resume. Based in Bekasi, Indonesia.',
+  contact: 'My email, LinkedIn, GitHub and resume. Based in Bekasi, Indonesia.',
 };
 
 /** Texts that only the papers on the home page use. "2 days" and "1 week" are drawings. */
